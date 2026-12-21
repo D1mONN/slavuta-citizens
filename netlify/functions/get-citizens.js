@@ -33,9 +33,10 @@ exports.handler = async function(event, context) {
         const NOCODB_URL = process.env.NOCODB_API_URL;
         const TABLE_ID = process.env.NOCODB_TABLE_ID;
         const API_TOKEN = process.env.NOCODB_API_TOKEN;
+        const API_EDGE_KEY = process.env.NOCODB_API_SECRET;
 
         // Перевірка наявності змінних
-        if (!NOCODB_URL || !TABLE_ID || !API_TOKEN) {
+        if (!NOCODB_URL || !TABLE_ID || !API_TOKEN || !API_EDGE_KEY) {
             console.error('Environment variables not configured');
             return {
                 statusCode: 500,
@@ -61,6 +62,7 @@ exports.handler = async function(event, context) {
                 method: 'GET',
                 headers: {
                     'xc-token': API_TOKEN,
+                    'X-Api-Edge-Key': API_EDGE_KEY,
                     'Content-Type': 'application/json'
                 }
             });
